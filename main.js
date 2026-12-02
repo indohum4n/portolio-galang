@@ -16,6 +16,32 @@
  */
 
 (function () {
+  // Keep the decorative rings moving when reduced-motion CSS rules pause
+  // CSS animations without relying on the animation CSS properties.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.neon-ring-1').forEach(ring => {
+      ring.getAnimations().forEach(animation => animation.cancel());
+      ring.style.animation = 'none';
+    });
+    document.querySelectorAll('.neon-ring-2').forEach(ring => {
+      ring.getAnimations().forEach(animation => animation.cancel());
+      ring.style.animation = 'none';
+    });
+
+    const startedAt = performance.now();
+    function moveReducedMotionRings(now) {
+      const elapsed = now - startedAt;
+      document.querySelectorAll('.neon-ring-1').forEach(ring => {
+        ring.style.transform = `rotate(${(elapsed / 120) % 360}deg)`;
+      });
+      document.querySelectorAll('.neon-ring-2').forEach(ring => {
+        ring.style.transform = `rotate(${360 - ((elapsed / 180) % 360)}deg)`;
+      });
+      requestAnimationFrame(moveReducedMotionRings);
+    }
+    requestAnimationFrame(moveReducedMotionRings);
+  }
+
     // ──────────────────────────────────────────────────────────────
   // PRELOADER FADE OUT & CONTENT FADE IN
   // ──────────────────────────────────────────────────────────────

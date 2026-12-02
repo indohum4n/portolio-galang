@@ -29,7 +29,7 @@ const translations = {
       view_projects: "View Projects",
       contact: "Contact Me",
       // est: "EST. 2019",
-      typewriter: ["Frontend Engineer.", "Full-Stack Web Development Learner.", "Open-Source Tinkerer.", "IoT Enthusiast."]
+      typewriter: ["Frontend Engineer.", "Full-Stack Web Development Learner.", "Open-Source Thinkerer.", "IoT Enthusiast."]
     },
     about: {
       label: "ABOUT",
